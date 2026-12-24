@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Collection - Mindful Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #f8f8f8;
+            color: #1a1a1a;
+            padding: 40px 20px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 300;
+            color: #666;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .effect-card {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .effect-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .effect-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 400;
+            color: #999;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .effect-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .effect-description {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .category-label {
+            grid-column: 1 / -1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #999;
+            margin: 20px 0 10px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #666;
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #1a1a1a;
+        }
+
+        .showcase-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-top: 60px;
+        }
+
+        .showcase-tag {
+            display: inline-block;
+            padding: 8px 18px;
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .showcase-tag:hover {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <a href="../../index.html" class="back-link">&larr; BACK</a>
+
+    <div class="header" style="padding-top: 60px">
+        <h1>AESTHETIC COLLECTION</h1>
+        <p class="subtitle">Minimalist Human Figure Compositions</p>
+    </div>
+
+    <div class="gallery-grid">
+        <a href="crowd-formation.html" class="effect-card">
+            <span class="effect-number">01</span>
+            <h3 class="effect-title">Crowd Formation</h3>
+        </a>
+        <a href="minimalist-duo.html" class="effect-card">
+            <span class="effect-number">02</span>
+            <h3 class="effect-title">Minimalist Duo</h3>
+        </a>
+        <a href="shadow-figures.html" class="effect-card">
+            <span class="effect-number">03</span>
+            <h3 class="effect-title">Shadow Figures</h3>
+        </a>
+        <a href="silhouette-grid.html" class="effect-card">
+            <span class="effect-number">04</span>
+            <h3 class="effect-title">Silhouette Grid</h3>
+        </a>
+        <a href="solitary-walker.html" class="effect-card">
+            <span class="effect-number">05</span>
+            <h3 class="effect-title">Solitary Walker</h3>
+        </a>
+        <a href="walking-sequence.html" class="effect-card">
+            <span class="effect-number">06</span>
+            <h3 class="effect-title">Walking Sequence</h3>
+        </a>
+    </div>
+</body>
+</html>

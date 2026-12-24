@@ -3,9 +3,6 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
-// Known gap: this folder is linked from core-files/index.html but has no index page.
-const KNOWN_MISSING_INDEX = new Set(["core-files/human-figure/aesthetic"]);
-
 const pages = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" })
   .split("\n")
   .filter(Boolean);
@@ -29,7 +26,6 @@ for (const page of pages) {
 
       let target = path.normalize(path.join(path.dirname(page), url)).replace(/\/$/, "");
       if (existsSync(target) && statSync(target).isDirectory()) {
-        if (KNOWN_MISSING_INDEX.has(target)) continue;
         target = path.join(target, "index.html");
       }
       checked += 1;
