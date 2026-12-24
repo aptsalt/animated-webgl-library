@@ -1,14 +1,14 @@
 # Animated WebGL Library
 
-> Pure WebGL/Canvas visualizations that make digital interfaces feel alive — not loud, just present.
+> Three.js (WebGL) visualizations that make digital interfaces feel alive — not loud, just present.
 
-**50+ self-contained HTML files. Zero dependencies at runtime. Drop one into any project and it works.**
+**130 visualization pages in plain HTML and JavaScript. No build step and no package manager: each page loads Three.js r128 from a CDN.**
 
 ---
 
 ## Examples
 
-Every animation runs in a single HTML file. These are static captures — the real thing moves.
+These are static captures — the real thing moves.
 
 ### Butterfly Effect
 *Small changes, infinite consequences*
@@ -38,7 +38,7 @@ A human figure composed entirely of sand particles — constantly dispersing and
 
 Multiple stick figures connected by a living network of lines — nodes pulse, connections strengthen and fade as figures move through space. Represents collective thought. Use behind collaboration tools, team dashboards, or any interface where "connected people" is the core metaphor.
 
-> **Click any image above to see the live demo.** All 50+ visualizations are browsable at [aptsalt.github.io/animated-webgl-library/50-journeys/](https://aptsalt.github.io/animated-webgl-library/50-journeys/)
+> **Click any image above to see the live demo.** The main collection is browsable at [aptsalt.github.io/animated-webgl-library/50-journeys/](https://aptsalt.github.io/animated-webgl-library/50-journeys/)
 
 ---
 
@@ -114,12 +114,12 @@ Every visualization in this library can be:
 
 ### 4. Low-Compute Storytelling for Video and Film
 
-Each visualization is a **self-contained narrative moment**. A figure walking. Smoke rising. A constellation forming from scattered dots. A phoenix rising from particles.
+Each visualization is a **narrative moment of its own**. A figure walking. Smoke rising. A constellation forming from scattered dots. A phoenix rising from particles.
 
 These are not meant to replace 3D renders or motion graphics. They are meant to be **fillers** — the 2-3 second transitions between scenes, the background behind a title card, the ambient loop during a podcast recording.
 
 Why this works for video production:
-- **Runs in a browser** — screen-record it, no render farm needed
+- **Runs in a browser** — screen-record it, no render farm needed (needs network access for Three.js)
 - **Deterministic enough to loop** — most animations cycle naturally
 - **Multiple stories from one codebase** — `lone-wanderer.html`, `bridge-walkers.html`, `phoenix-rise.html`, `metamorphosis.html` are each a complete visual narrative
 - **Stripped-down human figures** — not photorealistic, not cartoon. Abstract silhouettes that represent the *idea* of a person. Conscience reduced to geometry. Works as visual metaphor in documentary, essay films, music videos, and motion poetry
@@ -138,7 +138,7 @@ The animations at 20-40% opacity behind content create the digital equivalent of
 ```
 animated-webgl-library/
 |
-+-- 50-journeys/                    # 50+ standalone WebGL visualizations
++-- 50-journeys/                    # 59 Three.js visualization pages
 |   +-- breathing-circle.html       # Concentric circles that breathe
 |   +-- lone-wanderer.html          # Solitary figure crossing landscape
 |   +-- phoenix-rise.html           # Particle figure rising from dissolution
@@ -153,7 +153,7 @@ animated-webgl-library/
 |   +-- memory-constellation.html   # Memories as star maps
 |   +-- spiral-dance.html           # Spiral motion patterns
 |   +-- string-theory.html          # Connected vibrating strings
-|   +-- ... (50+ total)
+|   +-- ... (59 pages)
 |   +-- lib/
 |       +-- theme-system.js         # Shared theme/color system
 |
@@ -238,7 +238,7 @@ animated-webgl-library/
 
 ### Extract the Canvas Directly
 
-Every file is a self-contained HTML document using Three.js from CDN. You can:
+Each page is an HTML document with inline code, using Three.js r128 from cdnjs. Some also load a shared script (`particle-being-library.js` or `lib/theme-system.js`). You can:
 1. Copy the `<script>` block into your own page
 2. Point the renderer at your own `<canvas>` element
 3. Adjust colors, speeds, particle counts to match your design system
@@ -269,9 +269,9 @@ const renderer = new THREE.WebGLRenderer({
 
 3. **Abstract human, not realistic** — Human figures are particles, lines, and geometry. This is deliberate. A photorealistic figure demands narrative context. An abstract silhouette *is* the narrative — it represents the idea of a person, a conscience, an observer.
 
-4. **Self-contained, not coupled** — Each file works on its own. No build step, no package manager, no framework dependency. Open the HTML file. It works.
+4. **No build step** — No package manager and no framework. Open the HTML file in a browser with network access.
 
-5. **Low compute, high presence** — Most visualizations use 40-100 particles or a handful of geometric primitives. They run at 60fps on integrated graphics. They are designed to be background processes, not GPU benchmarks.
+5. **Low compute, high presence** — Simple geometry and particle systems, intended as background processes rather than GPU benchmarks.
 
 ---
 
@@ -331,12 +331,11 @@ Each scene works standalone or sequenced together for a long-form visual narrati
 
 ## Technical Details
 
-- **Runtime dependencies**: None (Three.js loaded from CDN, can be vendored)
-- **Browser support**: Any browser with WebGL (97%+ coverage)
-- **Performance**: Targets 60fps on integrated graphics at default settings
-- **File size**: Each visualization is a single HTML file, typically 5-15KB
-- **Responsive**: All visualizations auto-resize to container dimensions
-- **Language split**: 85% HTML, 15% JavaScript — everything is inline and inspectable
+- **Dependencies**: Three.js r128, loaded from cdnjs (can be vendored). Some gallery pages also load Google Fonts
+- **Browser support**: a browser with WebGL
+- **Build**: none. Pushing to `main` publishes the repository to GitHub Pages
+- **Checks**: CI runs `node .github/scripts/check-links.mjs`, which verifies that local files referenced by the pages exist
+- **Known gap**: `core-files/index.html` links to `human-figure/aesthetic/`, which has no index page
 
 ---
 
@@ -349,13 +348,13 @@ The `core-files/lib/` directory contains an optional framework for adaptive visu
 - **biometric.js** — Optional integration with biometric inputs (heart rate, breathing)
 - **theme-system.js** — Dynamic color system that shifts based on time of day, user preference, or emotional context
 
-This is optional infrastructure. The standalone HTML files work without any of it.
+This is optional infrastructure.
 
 ---
 
 ## License
 
-Open source. Use these in your projects — commercial, personal, whatever.
+Use these in your projects — commercial, personal, whatever. (There is no LICENSE file yet.)
 
 ---
 
