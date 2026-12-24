@@ -335,7 +335,6 @@ Each scene works standalone or sequenced together for a long-form visual narrati
 - **Browser support**: a browser with WebGL
 - **Build**: none. Pushing to `main` publishes the repository to GitHub Pages
 - **Checks**: CI runs `node .github/scripts/check-links.mjs`, which verifies that local files referenced by the pages exist
-- **Known gap**: `core-files/index.html` links to `human-figure/aesthetic/`, which has no index page
 
 ---
 
