@@ -1,6 +1,8 @@
 # Revolutionary WebGL Design System
 ## Transformative Digital Experiences for Mental Health & Personal Growth
 
+> **Status: design notes, not validated.** This is a concept document. Most of the interfaces it describes are not built, and nothing in this repository has been clinically tested or reviewed. It is not medical advice or a medical device.
+
 ### Table of Contents
 1. [Philosophy & Vision](#philosophy--vision)
 2. [Revolutionary Interface Concepts](#revolutionary-interface-concepts)
