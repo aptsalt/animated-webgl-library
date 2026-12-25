@@ -1,14 +1,6 @@
 /**
- * Assessment Metrics and Validation Scales
- * Scientifically-validated measurement tools for WebGL experience effectiveness
- * 
- * This module implements evidence-based psychological assessment scales,
- * biometric validation metrics, and outcome measurement tools specifically
- * designed for immersive digital therapeutics.
- * 
- * @version 1.0.0
- * @author Revolutionary Digital Wellness Team
- * @license Clinical Research License
+ * Experimental questionnaire scoring and outcome metrics.
+ * Not clinically validated. Not medical advice.
  */
 
 // Core Assessment Metrics Engine

@@ -1,7 +1,6 @@
 /**
- * Revolutionary Biometric Integration Library
- * Real-time breathing, heart rate, and emotional state detection
- * Cutting-edge biosignal processing for therapeutic computing
+ * Experimental camera and microphone signals with a simulated mode.
+ * Not clinically validated. Not medical advice.
  */
 
 export class BiometricMonitor {

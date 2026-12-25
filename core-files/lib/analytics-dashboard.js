@@ -1,14 +1,6 @@
 /**
- * Analytics Dashboard Framework
- * Comprehensive data analytics for user engagement, emotional tracking, and predictive modeling
- * 
- * This module implements advanced analytics capabilities including real-time dashboards,
- * predictive models, population health insights, and clinical decision support systems
- * for the revolutionary digital wellness platform.
- * 
- * @version 1.0.0
- * @author Revolutionary Digital Wellness Team
- * @license Clinical Research License
+ * Experimental in-browser engagement analytics.
+ * Not clinically validated. Not medical advice.
  */
 
 // Core Analytics Dashboard Framework

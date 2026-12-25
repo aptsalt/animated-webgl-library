@@ -1,4 +1,6 @@
 # REVOLUTIONARY DIGITAL WELLNESS PLATFORM
+
+> **Status: unused draft copy, not fact.** Nothing in this repository backs the testimonials, named people, user counts, study results or percentages below. Treat all of them as placeholder text. Do not publish or quote them.
 ## World-Changing Marketing Content & Global Movement Strategy
 
 ---

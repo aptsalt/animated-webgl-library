@@ -1,8 +1,10 @@
 # Integration Guide: Psychology Framework Implementation
 
+> **Status: design notes, not validated.** Nothing in this repository has been clinically tested or reviewed. The therapeutic language below describes intentions, not measured effects. It is not medical advice or a medical device.
+
 ## Overview
 
-This guide demonstrates how to integrate all the psychological framework components into your revolutionary WebGL experiences. The framework consists of four core modules that work together to provide scientifically-validated therapeutic interventions.
+This guide demonstrates how to integrate all the psychological framework components into your revolutionary WebGL experiences. The framework consists of four core modules that work together as an experimental sketch of adaptive behaviour.
 
 ## Core Framework Components
 
@@ -10,10 +12,10 @@ This guide demonstrates how to integrate all the psychological framework compone
 The central orchestration system that coordinates all psychological assessments and interventions.
 
 ### 2. Assessment Metrics (`assessment-metrics.js`) 
-Validated clinical scales and measurement tools for tracking therapeutic effectiveness.
+Experimental questionnaire scoring modelled on published scales.
 
 ### 3. Therapeutic Protocols (`therapeutic-protocols.js`)
-Evidence-based intervention protocols mapped to specific mental health conditions.
+Experimental protocol definitions.
 
 ### 4. Analytics Dashboard (`analytics-dashboard.js`)
 Comprehensive analytics system for monitoring engagement, outcomes, and system performance.

@@ -1,7 +1,6 @@
 /**
- * Revolutionary Therapeutic Audio Engine
- * Advanced Web Audio API implementation for healing-focused soundscapes
- * Binaural beats, emotional synthesis, and responsive audio therapy
+ * Web Audio soundscapes and binaural tones.
+ * Not clinically validated. Not medical advice.
  */
 
 export class TherapeuticAudioEngine {

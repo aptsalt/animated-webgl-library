@@ -1,13 +1,6 @@
 /**
- * Therapeutic Intervention Protocols
- * Evidence-based therapeutic protocols mapping WebGL experiences to specific mental health conditions
- * 
- * This module implements clinically-validated therapeutic interventions with CBT integration,
- * trauma-informed care principles, and personalized treatment pathways for each WebGL experience.
- * 
- * @version 1.0.0
- * @author Revolutionary Digital Wellness Team
- * @license Clinical Research License
+ * Experimental protocol definitions.
+ * Not clinically validated. Not medical advice.
  */
 
 // Core Therapeutic Protocols Manager
