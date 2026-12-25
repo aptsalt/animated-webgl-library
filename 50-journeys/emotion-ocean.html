@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emotion Ocean - Revolutionary Digital Healing</title>
+    <title>Emotion Ocean - Animated WebGL Library</title>
     <style>
         * {
             margin: 0;
@@ -395,9 +395,9 @@
     <!-- Three.js and Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script type="module">
-        import { TherapeuticShaders, ComputeShaders, ShaderManager } from './lib/shaders.js';
-        import { audioEngine } from './lib/audio-engine.js';
-        import { biometricMonitor } from './lib/biometric.js';
+        import { TherapeuticShaders, ComputeShaders, ShaderManager } from '../core-files/lib/shaders.js';
+        import { audioEngine } from '../core-files/lib/audio-engine.js';
+        import { biometricMonitor } from '../core-files/lib/biometric.js';
 
         class EmotionOcean {
             constructor() {
@@ -811,10 +811,8 @@
             }
 
             setupBiometricIntegration() {
-                // Initialize biometric monitoring
-                biometricMonitor.initialize().catch(() => {
-                    console.log('Using simulated biometric data');
-                });
+                // Simulated biometric data
+                biometricMonitor.initializeSimulatedMode(); // no camera or microphone without consent
                 
                 // Listen for emotion updates
                 biometricMonitor.onEmotionUpdate((emotion) => {
