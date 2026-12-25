@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Animated WebGL Library</title>
+    <meta name="description" content="130 ambient Three.js animation pages in plain HTML and JavaScript, with no build step.">
     <style>
         * {
             margin: 0;
@@ -32,146 +33,267 @@
             z-index: 1;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 60px 40px;
+            padding: 60px 24px;
         }
 
         header {
             text-align: center;
-            margin-bottom: 60px;
-            opacity: 0;
-            animation: fadeIn 2s ease forwards;
+            margin-bottom: 32px;
         }
 
         h1 {
-            font-size: 48px;
+            font-size: clamp(28px, 5vw, 48px);
             font-weight: 200;
-            letter-spacing: 8px;
+            letter-spacing: 0.16em;
             margin-bottom: 20px;
-            color: #1a1a1a;
         }
 
         .subtitle {
             font-size: 18px;
-            color: #666;
+            color: #555;
             letter-spacing: 2px;
             font-weight: 300;
-        }
-
-        .collections {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 40px;
-            margin-top: 80px;
-        }
-
-        .collection-card {
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            border-radius: 8px;
-            padding: 50px;
-            text-align: center;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-            opacity: 0;
-            animation: fadeInUp 1s ease forwards;
-            backdrop-filter: blur(10px);
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .collection-card:nth-child(1) { animation-delay: 0.2s; }
-        .collection-card:nth-child(2) { animation-delay: 0.4s; }
-
-        .collection-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
-            background: rgba(255, 255, 255, 1);
-        }
-
-        .collection-icon {
-            font-size: 64px;
-            margin-bottom: 30px;
-            opacity: 0.8;
-        }
-
-        .collection-title {
-            font-size: 28px;
-            font-weight: 300;
-            margin-bottom: 20px;
-            letter-spacing: 2px;
-            color: #1a1a1a;
-        }
-
-        .collection-description {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #666;
-            margin-bottom: 25px;
-        }
-
-        .collection-stats {
-            font-size: 14px;
-            color: #999;
-            font-weight: 300;
-        }
-
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .intro {
             text-align: center;
             max-width: 700px;
-            margin: 0 auto 60px;
+            margin: 0 auto;
             font-size: 16px;
             line-height: 1.8;
+            color: #555;
+        }
+
+        .intro a,
+        footer a,
+        .scene-list a {
+            color: #1a1a1a;
+        }
+
+        h2 {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #555;
+            margin: 64px 0 24px;
+        }
+
+        .featured,
+        .collections {
+            display: grid;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .featured {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .collections {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .card {
+            display: block;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #1a1a1a;
+            outline-offset: 3px;
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .card-body {
+            padding: 20px 24px 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .card-stats {
+            margin-top: 12px;
+            font-size: 14px;
             color: #666;
-            opacity: 0;
-            animation: fadeIn 2s ease 0.5s forwards;
+        }
+
+        .scene-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            list-style: none;
+            font-size: 15px;
+        }
+
+        footer {
+            margin-top: 72px;
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card {
+                transition: none;
+            }
+
+            .card:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
 <body>
-    <canvas id="bgCanvas"></canvas>
-    
-    <div class="container">
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+    <main class="container">
         <header>
             <h1>ANIMATED WEBGL LIBRARY</h1>
-            <p class="subtitle">Ambient Three.js and Canvas pages</p>
+            <p class="subtitle">Ambient Three.js pages</p>
         </header>
 
-        <div class="intro">
-            Calm, ambient animation pages in plain HTML and JavaScript. Open any page and it runs in the browser,
-            with no build step.
-        </div>
+        <p class="intro">
+            130 calm, ambient animation pages in plain HTML and JavaScript. Open any page and it runs in the
+            browser, with no build step. Source and notes are on
+            <a href="https://github.com/aptsalt/animated-webgl-library">GitHub</a>.
+        </p>
 
-        <div class="collections">
-            <a href="50-journeys/" class="collection-card">
-                <div class="collection-icon">🌟</div>
-                <h2 class="collection-title">Mindful Journeys</h2>
-                <p class="collection-description">
-                    Full-screen animated scenes grouped into thematic series: particles, line figures and organic motion.
-                </p>
-                <div class="collection-stats">59 animation pages</div>
-            </a>
+        <h2 id="featured-heading">Start here</h2>
+        <ul class="featured" aria-labelledby="featured-heading">
+            <li>
+                <a class="card" href="50-journeys/butterfly-effect.html">
+                    <img src="previews/butterfly-effect.png" alt="Butterfly shapes drifting with faint trails" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="card-title">Butterfly Effect</h3>
+                        <p class="card-description">Small changes, infinite consequences.</p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="50-journeys/pendulum-souls.html">
+                    <img src="previews/pendulum-souls.png" alt="Stick figures hanging from swinging pendulum lines" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="card-title">Pendulum Souls</h3>
+                        <p class="card-description">Figures swinging slightly out of phase.</p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="50-journeys/sand-people.html">
+                    <img src="previews/sand-people.png" alt="A human figure made of sand particles" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="card-title">Sand People</h3>
+                        <p class="card-description">A figure that keeps dispersing and reforming.</p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="50-journeys/hive-mind.html">
+                    <img src="previews/hive-mind.png" alt="Stick figures joined by a network of lines" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="card-title">Hive Mind</h3>
+                        <p class="card-description">Figures connected by a living network.</p>
+                    </div>
+                </a>
+            </li>
+        </ul>
 
-            <a href="core-files/" class="collection-card">
-                <div class="collection-icon">🔧</div>
-                <h2 class="collection-title">Framework & Documentation</h2>
-                <p class="collection-description">
-                    Shared libraries, human figure studies, design notes and integration notes.
-                </p>
-                <div class="collection-stats">Libraries • Figure Studies • Notes</div>
-            </a>
-        </div>
-    </div>
+        <h2 id="collections-heading">Collections</h2>
+        <ul class="collections" aria-labelledby="collections-heading">
+            <li>
+                <a class="card" href="50-journeys/">
+                    <div class="card-body">
+                        <h3 class="card-title">Mindful Journeys</h3>
+                        <p class="card-description">Full-screen scenes: particles, line figures and organic motion.</p>
+                        <p class="card-stats">59 animation pages</p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="core-files/human-figure/motion/">
+                    <div class="card-body">
+                        <h3 class="card-title">Motion Studies</h3>
+                        <p class="card-description">One human figure, many treatments: rising, dancing, dissolving.</p>
+                        <p class="card-stats">30 animation pages</p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="core-files/human-figure/life-journey/">
+                    <div class="card-body">
+                        <h3 class="card-title">Life Journey</h3>
+                        <p class="card-description">A life told in stages, from newborn to departure.</p>
+                        <p class="card-stats">20 animation pages</p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="core-files/human-figure/aesthetic/">
+                    <div class="card-body">
+                        <h3 class="card-title">Aesthetic Figures</h3>
+                        <p class="card-description">Quiet compositions of walkers, crowds and shadows.</p>
+                        <p class="card-stats">6 animation pages</p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a class="card" href="core-files/">
+                    <div class="card-body">
+                        <h3 class="card-title">Libraries and Notes</h3>
+                        <p class="card-description">Shared scripts, two particle figure demos and design notes.</p>
+                        <p class="card-stats">Scripts and documents</p>
+                    </div>
+                </a>
+            </li>
+        </ul>
+
+        <h2 id="outdoor-heading">Life Journey: outdoor scenes</h2>
+        <ul class="scene-list" aria-labelledby="outdoor-heading">
+            <li><a href="human-figure/life-journey/21-river-journey.html">River Journey</a></li>
+            <li><a href="human-figure/life-journey/22-mountain-climber.html">Mountain Climber</a></li>
+            <li><a href="human-figure/life-journey/23-ocean-swimmer.html">Ocean Swimmer</a></li>
+            <li><a href="human-figure/life-journey/24-sky-diver.html">Sky Diver</a></li>
+            <li><a href="human-figure/life-journey/25-trail-runner.html">Trail Runner</a></li>
+            <li><a href="human-figure/life-journey/26-tree-climber.html">Tree Climber</a></li>
+            <li><a href="human-figure/life-journey/27-cave-explorer.html">Cave Explorer</a></li>
+            <li><a href="human-figure/life-journey/28-desert-walker.html">Desert Walker</a></li>
+        </ul>
+
+        <footer>
+            Every page is opened in headless Chrome on each push.
+            <a href="https://github.com/aptsalt/animated-webgl-library/actions">See the checks</a>.
+        </footer>
+    </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
@@ -179,6 +301,7 @@
         let scene, camera, renderer;
         let particles = [];
         let time = 0;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
         function init() {
             scene = new THREE.Scene();
@@ -189,10 +312,10 @@
             );
             camera.position.z = 30;
 
-            renderer = new THREE.WebGLRenderer({ 
+            renderer = new THREE.WebGLRenderer({
                 canvas: document.getElementById('bgCanvas'),
                 antialias: true,
-                alpha: true 
+                alpha: true
             });
             renderer.setSize(window.innerWidth, window.innerHeight);
 
@@ -202,7 +325,7 @@
 
         function createCharcoalParticles() {
             const particleCount = 40;
-            
+
             for (let i = 0; i < particleCount; i++) {
                 const geometry = new THREE.CircleGeometry(Math.random() * 0.6 + 0.1, 6);
                 const material = new THREE.MeshBasicMaterial({
@@ -210,14 +333,14 @@
                     transparent: true,
                     opacity: Math.random() * 0.08 + 0.02
                 });
-                
+
                 const particle = new THREE.Mesh(geometry, material);
                 particle.position.set(
                     (Math.random() - 0.5) * 60,
                     (Math.random() - 0.5) * 60,
                     (Math.random() - 0.5) * 25
                 );
-                
+
                 particle.userData = {
                     velocity: new THREE.Vector3(
                         (Math.random() - 0.5) * 0.015,
@@ -226,23 +349,26 @@
                     ),
                     rotationSpeed: (Math.random() - 0.5) * 0.001
                 };
-                
+
                 scene.add(particle);
                 particles.push(particle);
             }
         }
 
         function animate() {
-            requestAnimationFrame(animate);
+            // People who ask for reduced motion get one still frame.
+            if (!reducedMotion.matches) {
+                requestAnimationFrame(animate);
+            }
             time += 0.01;
 
             particles.forEach(particle => {
                 particle.position.add(particle.userData.velocity);
                 particle.rotation.z += particle.userData.rotationSpeed;
-                
+
                 // Gentle floating motion
                 particle.position.y += Math.sin(time + particle.position.x) * 0.001;
-                
+
                 // Wrap around edges
                 if (Math.abs(particle.position.x) > 30) {
                     particle.position.x *= -1;
@@ -250,7 +376,7 @@
                 if (Math.abs(particle.position.y) > 30) {
                     particle.position.y *= -1;
                 }
-                
+
                 // Subtle opacity changes
                 particle.material.opacity = 0.04 + Math.sin(time + particle.position.x) * 0.02;
             });
@@ -258,10 +384,17 @@
             renderer.render(scene, camera);
         }
 
+        reducedMotion.addEventListener('change', () => {
+            if (!reducedMotion.matches) {
+                animate();
+            }
+        });
+
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.render(scene, camera);
         });
 
         init();
