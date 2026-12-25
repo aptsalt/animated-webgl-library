@@ -1,14 +1,6 @@
 /**
- * Revolutionary Psychology Engine
- * Evidence-based psychological algorithms for therapeutic WebGL experiences
- * 
- * This engine implements scientifically-validated psychological assessment,
- * emotion detection, stress monitoring, and personalized therapeutic interventions
- * based on established clinical research and digital therapeutics principles.
- * 
- * @version 1.0.0
- * @author Revolutionary Digital Wellness Team
- * @license Clinical Research License
+ * Experimental rule-based state logic for adapting visuals.
+ * Not clinically validated. Not medical advice.
  */
 
 import { biometricMonitor } from './biometric.js';

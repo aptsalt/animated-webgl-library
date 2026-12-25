@@ -131,7 +131,6 @@
         let windDirection = new THREE.Vector3(1, 0, 0.5).normalize();
         
         // Performance optimization variables
-        let frustumCullingEnabled = true;
         let lodDistance = { near: 50, mid: 150, far: 300 };
         let terrainChunks = [];
         let frameCount = 0;
@@ -339,28 +338,6 @@
                         particle.visible = distance < lodDistance.mid;
                     }
                 });
-            });
-        }
-
-        function performFrustumCulling() {
-            if (!frustumCullingEnabled) return;
-            
-            const frustum = new THREE.Frustum();
-            const matrix = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-            frustum.setFromProjectionMatrix(matrix);
-            
-            // Cull terrain lines
-            terrainLines.forEach(line => {
-                if (line.visible) {
-                    line.visible = frustum.intersectsObject(line);
-                }
-            });
-            
-            // Cull travelers
-            travelers.forEach(traveler => {
-                if (traveler.visible) {
-                    traveler.visible = frustum.intersectsObject(traveler);
-                }
             });
         }
 
@@ -1424,7 +1401,6 @@
             updatePerformanceMetrics();
             if (frameCount % 30 === 0) { // Update every 30 frames for performance
                 updateLevelOfDetail();
-                performFrustumCulling();
                 optimizeParticlePool();
             }
 

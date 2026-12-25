@@ -2,7 +2,27 @@
 
 > Three.js (WebGL) visualizations that make digital interfaces feel alive — not loud, just present.
 
-**130 visualization pages in plain HTML and JavaScript. No build step and no package manager: each page loads Three.js r128 from a CDN.**
+**130 animation pages in plain HTML and JavaScript. No build step: each page loads Three.js r128 from a CDN. CI opens every HTML page in headless Chrome.**
+
+## Run it locally
+
+```bash
+git clone https://github.com/aptsalt/animated-webgl-library
+cd animated-webgl-library
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Use a local server rather than opening files directly: a few pages use ES module imports.
+
+To run the same checks as CI (Node 20+ and Google Chrome):
+
+```bash
+node .github/scripts/check-links.mjs
+npm install --no-save --no-package-lock playwright-core
+node .github/scripts/smoke-pages.mjs   # set CHROME_PATH if Chrome is elsewhere
+```
+
+The smoke test fails on script errors, missing local files and blank Three.js renders. It runs in a software renderer, so it says nothing about frame rate.
 
 ---
 
@@ -71,14 +91,14 @@ None of these fight your UI for attention. They coexist with it.
 
 The biggest UX failure of every AI chat product: it looks and feels like a terminal. A user is supposed to have a *conversation*, but the interface communicates nothing. No warmth, no presence, no environment.
 
-Drop a `breathing-universe.html` or `drift-patterns.html` behind your chat. The conversation now happens *inside* a space, not on a blank page. The AI feels less like a function call and more like something present in the room.
+Drop `drift-patterns.html` or `breathing-circle.html` behind your chat. The conversation now happens *inside* a space, not on a blank page. The AI feels less like a function call and more like something present in the room.
 
 ```
 Your app
 +-- chat-container (z-index: 1)
 |   +-- messages, input, etc.
 +-- webgl-background (z-index: 0, position: fixed)
-    +-- breathing-universe.html (iframe or extracted canvas)
+    +-- drift-patterns.html (iframe or extracted canvas)
 ```
 
 ### 2. Background Ambience for Any Web App
@@ -100,10 +120,10 @@ Dashboards, landing pages, portfolios, documentation sites — anywhere a static
 
 Not every page needs a full-screen background. Sometimes you want motion in just one corner — a subtle breathing element beside a logo, a particle system anchoring a sidebar, a growth animation framing a card.
 
-Every visualization in this library can be:
+A page placed in an iframe can be:
 - Constrained to a `<div>` of any size
 - Clipped with `overflow: hidden` and `border-radius`
-- Scaled down to thumbnail size and still readable
+- Scaled down, though pages with on-screen controls need more room
 - Positioned absolutely in any corner of your layout
 
 ```html
@@ -120,10 +140,10 @@ These are not meant to replace 3D renders or motion graphics. They are meant to 
 
 Why this works for video production:
 - **Runs in a browser** — screen-record it, no render farm needed (needs network access for Three.js)
-- **Deterministic enough to loop** — most animations cycle naturally
+- **Continuous motion** — the scenes keep moving, so you can cut any length (they are not seamless loops)
 - **Multiple stories from one codebase** — `lone-wanderer.html`, `bridge-walkers.html`, `phoenix-rise.html`, `metamorphosis.html` are each a complete visual narrative
 - **Stripped-down human figures** — not photorealistic, not cartoon. Abstract silhouettes that represent the *idea* of a person. Conscience reduced to geometry. Works as visual metaphor in documentary, essay films, music videos, and motion poetry
-- **The Life Journey series** (`human-figure/life-journey/`) tells a complete human story from `01-newborn-emergence` through `16-elderly-wisdom` — each a standalone scene
+- **The Life Journey series** (`human-figure/life-journey/`) tells a complete human story from `01-newborn-emergence` through `20-departing-transcending` — each a standalone scene
 
 ### 5. Ambient Environments for Productivity Tools
 
@@ -159,8 +179,8 @@ animated-webgl-library/
 |
 +-- core-files/                     # Framework and documentation
 |   +-- lib/                        # Core engines
-|   |   +-- psychology-engine.js    # Emotional state awareness
-|   |   +-- therapeutic-protocols.js# Adaptive behavior protocols
+|   |   +-- psychology-engine.js    # Experimental state rules
+|   |   +-- therapeutic-protocols.js# Experimental protocols
 |   |   +-- assessment-metrics.js   # Engagement measurement
 |   |   +-- analytics-dashboard.js  # Usage analytics
 |   |   +-- audio-engine.js         # Sound integration
@@ -175,7 +195,7 @@ animated-webgl-library/
 |   |   |   +-- shadow-figures.html
 |   |   |   +-- crowd-formation.html
 |   |   |   +-- ...
-|   |   +-- motion/                 # 30 human figure motion studies
+|   |   +-- motion/                 # 30 motion study pages
 |   |   |   +-- human-figure-1-rising.html
 |   |   |   +-- human-figure-11-dancing.html
 |   |   |   +-- human-figure-24-particle-explosion.html
@@ -254,7 +274,7 @@ const renderer = new THREE.WebGLRenderer({
 
 ### For Video Production
 
-1. Open any `.html` file in a browser
+1. Open any page from the local server above
 2. Resize the window to your target resolution (1920x1080, 4K, vertical, etc.)
 3. Screen-record with OBS, ScreenFlow, or browser DevTools recorder
 4. Use as background plate, transition, or ambient loop in your editor
@@ -265,7 +285,7 @@ const renderer = new THREE.WebGLRenderer({
 
 1. **Periphery, not center** — Animations occupy the edges of attention. They should be noticeable when someone looks for them, invisible when someone is focused on content.
 
-2. **Organic, not mechanical** — Every motion uses easing curves modeled on natural movement. No linear interpolation, no sudden starts/stops. Things breathe, drift, and flow.
+2. **Organic, not mechanical** — Motion is mostly driven by sine waves and small random drift. Things breathe, drift, and flow.
 
 3. **Abstract human, not realistic** — Human figures are particles, lines, and geometry. This is deliberate. A photorealistic figure demands narrative context. An abstract silhouette *is* the narrative — it represents the idea of a person, a conscience, an observer.
 
@@ -277,7 +297,7 @@ const renderer = new THREE.WebGLRenderer({
 
 ## Customization
 
-Every visualization exposes the same levers:
+Most pages can be tuned by editing these in the source:
 
 | Parameter | Where to Find It | What It Controls |
 |-----------|-------------------|------------------|
@@ -288,13 +308,13 @@ Every visualization exposes the same levers:
 | Scale | Camera `position.z` | How zoomed in or out |
 | Background | `scene.background` | Base canvas color |
 
-Set `alpha: true` on the renderer and remove `scene.background` to make any visualization transparent — ready to layer over your existing UI.
+Set `alpha: true` on the renderer and remove `scene.background` to make most scenes transparent — ready to layer over your existing UI.
 
 ---
 
 ## The Human Figure System
 
-The `particle-being-library.js` provides a reusable system for creating human silhouettes from particles:
+`particle-being-library.js` turns a set of points or a mesh into a particle silhouette. The motion studies in `core-files/human-figure/motion/` explore variations such as:
 
 - **Rising** — figure emerging from scattered particles into form
 - **Dissolving** — figure breaking apart into dust
@@ -334,20 +354,19 @@ Each scene works standalone or sequenced together for a long-form visual narrati
 - **Dependencies**: Three.js r128, loaded from cdnjs (can be vendored). Some gallery pages also load Google Fonts
 - **Browser support**: a browser with WebGL
 - **Build**: none. Pushing to `main` publishes the repository to GitHub Pages
-- **Checks**: CI runs `node .github/scripts/check-links.mjs`, which verifies that local files referenced by the pages exist
+- **Checks**: CI verifies local file references and loads every HTML page in headless Chrome
 
 ---
 
-## Advanced: Psychology Engine
+## Experimental: adaptive modules
 
-The `core-files/lib/` directory contains an optional framework for adaptive visualizations that respond to user emotional state. This includes:
+`core-files/lib/` holds shared scripts. Five pages in `50-journeys/` use `shaders.js`, `audio-engine.js` and `biometric.js`:
+breathing-universe, emotion-ocean, growth-forest, memory-constellation and shadow-work-cave.
+They run on simulated biometric data. Only breathing-universe offers camera and microphone input, behind a consent dialog.
 
-- **psychology-engine.js** — Maps user interactions to emotional state models
-- **therapeutic-protocols.js** — Adjusts animation parameters based on detected state (calming down fast motion for anxious users, warming colors for low-energy states)
-- **biometric.js** — Optional integration with biometric inputs (heart rate, breathing)
-- **theme-system.js** — Dynamic color system that shifts based on time of day, user preference, or emotional context
-
-This is optional infrastructure.
+The biometric detectors are simplified sketches and the emotion logic is a set of hand-written rules.
+`psychology-engine.js`, `therapeutic-protocols.js`, `assessment-metrics.js` and `analytics-dashboard.js` are not used by any page.
+None of this is clinically validated.
 
 ---
 

@@ -1,5 +1,7 @@
 # Psychological Framework for Revolutionary Digital Wellness Platform
 
+> **Status: design notes, not validated.** Nothing in this repository has been clinically tested or reviewed. The therapeutic language below describes intentions, not measured effects. It is not medical advice or a medical device.
+
 ## Executive Summary
 
 This document outlines a comprehensive, evidence-based psychological framework for therapeutic WebGL experiences designed to facilitate genuine healing and transformation. The framework integrates established psychological principles with cutting-edge digital therapeutics to create measurably effective mental health interventions.

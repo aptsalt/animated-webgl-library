@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Breathing Universe - Revolutionary Digital Healing</title>
+    <title>Breathing Universe - Animated WebGL Library</title>
     <style>
         * {
             margin: 0;
@@ -227,11 +227,11 @@
         <div class="modal-content">
             <h2 class="modal-title">🌌 Enter the Breathing Universe</h2>
             <p class="modal-text">
-                This revolutionary experience responds to your breath and heart rate in real-time, 
-                creating a living universe that expands and contracts with your breathing pattern.
+                This scene expands and contracts with a breathing rhythm. 
+                Simulation needs no permissions.
                 <br><br>
-                We'll need access to your camera and microphone to detect your biometric signals 
-                for the most healing experience.
+                Or allow camera and microphone access to try the experimental breath and pulse detection. 
+                It gives rough estimates, not medical readings.
             </p>
             <button id="allowBtn" class="permission-btn">Allow Access</button>
             <button id="simulateBtn" class="permission-btn secondary">Use Simulation</button>
@@ -289,9 +289,9 @@
     <!-- Three.js and Custom Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script type="module">
-        import { TherapeuticShaders, ShaderManager } from './lib/shaders.js';
-        import { audioEngine } from './lib/audio-engine.js';
-        import { biometricMonitor } from './lib/biometric.js';
+        import { TherapeuticShaders, ShaderManager } from '../core-files/lib/shaders.js';
+        import { audioEngine } from '../core-files/lib/audio-engine.js';
+        import { biometricMonitor } from '../core-files/lib/biometric.js';
 
         class BreathingUniverse {
             constructor() {

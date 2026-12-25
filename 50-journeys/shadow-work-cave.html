@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shadow Work Cave - Revolutionary Digital Healing</title>
+    <title>Shadow Work Cave - Animated WebGL Library</title>
     <style>
         * {
             margin: 0;
@@ -608,9 +608,9 @@
     <!-- Three.js and Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script type="module">
-        import { TherapeuticShaders } from './lib/shaders.js';
-        import { audioEngine } from './lib/audio-engine.js';
-        import { biometricMonitor } from './lib/biometric.js';
+        import { TherapeuticShaders } from '../core-files/lib/shaders.js';
+        import { audioEngine } from '../core-files/lib/audio-engine.js';
+        import { biometricMonitor } from '../core-files/lib/biometric.js';
 
         class ShadowWorkCave {
             constructor() {
@@ -1281,9 +1281,7 @@
 
             setupBiometricIntegration() {
                 // Initialize with simulated data
-                biometricMonitor.initialize().catch(() => {
-                    console.log('Using simulated biometric data for shadow work');
-                });
+                biometricMonitor.initializeSimulatedMode(); // no camera or microphone without consent
                 
                 // Respond to stress and emotional states
                 biometricMonitor.onStressUpdate((stress) => {
