@@ -12,6 +12,8 @@ const patterns = [
   /\b(?:href|src)\s*=\s*'([^']*)'/g,
   // file names listed in gallery scripts, e.g. { file: 'ink-flow.html' }
   /['"]([\w./-]+\.html)['"]/g,
+  // ES module imports
+  /\bfrom\s+['"](\.{1,2}\/[^'"]+)['"]/g,
 ];
 
 const broken = new Set();
