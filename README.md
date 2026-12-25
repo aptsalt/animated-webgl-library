@@ -58,7 +58,7 @@ A human figure composed entirely of sand particles — constantly dispersing and
 
 Multiple stick figures connected by a living network of lines — nodes pulse, connections strengthen and fade as figures move through space. Represents collective thought. Use behind collaboration tools, team dashboards, or any interface where "connected people" is the core metaphor.
 
-> **Click any image above to see the live demo.** The main collection is browsable at [aptsalt.github.io/animated-webgl-library/50-journeys/](https://aptsalt.github.io/animated-webgl-library/50-journeys/)
+> **Click any image above to see the live demo.** Every collection is linked from the landing page: [aptsalt.github.io/animated-webgl-library](https://aptsalt.github.io/animated-webgl-library/)
 
 ---
 
@@ -143,7 +143,7 @@ Why this works for video production:
 - **Continuous motion** — the scenes keep moving, so you can cut any length (they are not seamless loops)
 - **Multiple stories from one codebase** — `lone-wanderer.html`, `bridge-walkers.html`, `phoenix-rise.html`, `metamorphosis.html` are each a complete visual narrative
 - **Stripped-down human figures** — not photorealistic, not cartoon. Abstract silhouettes that represent the *idea* of a person. Conscience reduced to geometry. Works as visual metaphor in documentary, essay films, music videos, and motion poetry
-- **The Life Journey series** (`human-figure/life-journey/`) tells a complete human story from `01-newborn-emergence` through `20-departing-transcending` — each a standalone scene
+- **The Life Journey series** (`core-files/human-figure/life-journey/`) tells a human story from `01-newborn-emergence` through `20-departing-transcending` — each a standalone scene
 
 ### 5. Ambient Environments for Productivity Tools
 
@@ -208,12 +208,12 @@ animated-webgl-library/
 |   |       +-- 16-elderly-wisdom.html
 |   |       +-- ...
 |   |
-|   +-- DESIGN_SYSTEM.md
+|   +-- DESIGN_SYSTEM.md            # Concept notes, mostly not built
 |   +-- INTEGRATION_GUIDE.md
 |   +-- PSYCHOLOGICAL_FRAMEWORK.md
 |   +-- THEME_SYSTEM_INTEGRATION_GUIDE.md
 |
-+-- human-figure/life-journey/      # Additional life journey scenes
++-- human-figure/life-journey/      # 13 more scenes, 8 of them outdoor (21 to 28)
     +-- 21-river-journey.html
     +-- 22-mountain-climber.html
     +-- 23-ocean-swimmer.html
