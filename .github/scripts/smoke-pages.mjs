@@ -31,7 +31,21 @@ const browser = await chromium.launch({
   args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
 });
 
-let smallest = { bytes: Infinity, file: "none" };
+let sparsest = { pixels: Infinity, file: "none" };
+
+// How many pixels of a screenshot differ from its top-left pixel.
+async function drawnPixels(page, png) {
+  return page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const canvas = new OffscreenCanvas(image.width, image.height);
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+    const pixels = new Uint32Array(context.getImageData(0, 0, image.width, image.height).data.buffer);
+    return pixels.reduce((count, pixel) => count + (pixel !== pixels[0]), 0);
+  }, png.toString("base64"));
+}
 
 async function check(file) {
   const context = await browser.newContext({ viewport: { width: 640, height: 400 } });
@@ -55,15 +69,16 @@ async function check(file) {
     await page.waitForTimeout(1500);
     if (/new THREE\.WebGLRenderer/.test(readFileSync(file, "utf8"))) {
       // Hide everything but the canvas so page text cannot mask a blank render.
-      // A screenshot of a blank page then compresses to a few kilobytes at most.
       await page.addStyleTag({
         content: "html, body { background: #000 !important } body * { visibility: hidden !important } canvas { visibility: visible !important }",
       });
       const canvases = await page.locator("canvas").count();
-      const shot = canvases ? await page.screenshot({ timeout: 30000 }) : null;
-      if (!shot) errors.push("no canvas");
-      else if (shot.length < smallest.bytes) smallest = { bytes: shot.length, file };
-      if (shot && shot.length < 3000) errors.push(`blank render (${shot.length} byte screenshot)`);
+      if (!canvases) errors.push("no canvas");
+      else {
+        const pixels = await drawnPixels(page, await page.screenshot({ timeout: 30000 }));
+        if (pixels < sparsest.pixels) sparsest = { pixels, file };
+        if (pixels === 0) errors.push("blank render");
+      }
     }
   } catch (e) {
     errors.push(e.message.split("\n")[0]);
@@ -71,6 +86,11 @@ async function check(file) {
   await context.close();
   return [...new Set(errors)].filter((e) => !/favicon|Failed to load resource/.test(e));
 }
+
+// Prove the blank check can fail before trusting it.
+const blank = await browser.newPage();
+if ((await drawnPixels(blank, await blank.screenshot())) !== 0) throw new Error("blank check is broken");
+await blank.close();
 
 const failures = [];
 const queue = [...pages];
@@ -86,7 +106,7 @@ await browser.close();
 server.close();
 
 console.log(`Loaded ${pages.length} pages, ${failures.length} failed.`);
-console.log(`Emptiest canvas: ${smallest.file} (${smallest.bytes} byte screenshot).`);
+console.log(`Sparsest canvas: ${sparsest.file} (${sparsest.pixels} of 256000 pixels drawn).`);
 if (failures.length) {
   console.error(failures.sort().join("\n"));
   process.exit(1);
