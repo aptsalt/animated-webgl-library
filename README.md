@@ -364,7 +364,7 @@ Each scene works standalone or sequenced together for a long-form visual narrati
 breathing-universe, emotion-ocean, growth-forest, memory-constellation and shadow-work-cave.
 They run on simulated biometric data. Only breathing-universe offers camera and microphone input, behind a consent dialog.
 
-The biometric detectors are simplified sketches and the emotion logic is a set of hand-written rules.
+The biometric detectors are simplified sketches and the emotion logic is a set of fixed rules.
 `psychology-engine.js`, `therapeutic-protocols.js`, `assessment-metrics.js` and `analytics-dashboard.js` are not used by any page.
 None of this is clinically validated.
 
